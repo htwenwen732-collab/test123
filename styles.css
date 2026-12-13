@@ -202,3 +202,180 @@ html {
     animation-iteration-count: 1;
   }
 }
+
+/* 首頁會動的小狗 */
+.dog-runner {
+  position: fixed;
+  right: -90px;
+  bottom: 96px;
+  z-index: 39;
+  width: 82px;
+  height: 68px;
+  pointer-events: none;
+  animation: dog-travel 18s linear infinite;
+  filter: drop-shadow(0 5px 4px rgba(15, 23, 42, 0.12));
+}
+
+.dog {
+  position: absolute;
+  right: 6px;
+  bottom: 8px;
+  width: 70px;
+  height: 50px;
+  transform: scaleX(-1);
+  animation: dog-bounce 0.5s ease-in-out infinite alternate;
+}
+
+.dog-body {
+  position: absolute;
+  left: 13px;
+  bottom: 7px;
+  width: 45px;
+  height: 29px;
+  border: 2px solid #334155;
+  border-radius: 48% 52% 42% 58%;
+  background: #a3e635;
+}
+
+.dog-head {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 34px;
+  height: 31px;
+  border: 2px solid #334155;
+  border-radius: 48% 48% 42% 42%;
+  background: #bef264;
+  z-index: 2;
+}
+
+.dog-ear {
+  position: absolute;
+  top: 4px;
+  width: 10px;
+  height: 22px;
+  border: 2px solid #334155;
+  border-radius: 50% 50% 45% 45%;
+  background: #65a30d;
+}
+
+.dog-ear-left { left: -7px; transform: rotate(12deg); }
+.dog-ear-right { right: -6px; transform: rotate(-12deg); }
+
+.dog-eye {
+  position: absolute;
+  top: 9px;
+  width: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: #334155;
+  animation: dog-blink 4.5s ease-in-out infinite;
+}
+
+.dog-eye-left { left: 8px; }
+.dog-eye-right { right: 8px; }
+
+.dog-muzzle {
+  position: absolute;
+  right: -3px;
+  bottom: 3px;
+  width: 15px;
+  height: 11px;
+  border: 2px solid #334155;
+  border-radius: 50%;
+  background: #ecfccb;
+}
+
+.dog-nose {
+  position: absolute;
+  right: -5px;
+  bottom: 8px;
+  width: 6px;
+  height: 5px;
+  border-radius: 50%;
+  background: #334155;
+  z-index: 3;
+}
+
+.dog-tail {
+  position: absolute;
+  left: 5px;
+  bottom: 27px;
+  width: 24px;
+  height: 13px;
+  border: 5px solid #65a30d;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 100% 0 0 0;
+  transform-origin: 0 100%;
+  animation: dog-tail-wag 0.45s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.dog-leg {
+  position: absolute;
+  bottom: -7px;
+  width: 8px;
+  height: 12px;
+  border: 2px solid #334155;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: #bef264;
+  transform-origin: top center;
+}
+
+.dog-leg-left { left: 10px; animation: dog-leg-run 0.5s ease-in-out infinite alternate; }
+.dog-leg-right { right: 8px; animation: dog-leg-run 0.5s ease-in-out infinite alternate-reverse; }
+
+.dog-shadow {
+  position: absolute;
+  right: 13px;
+  bottom: 2px;
+  width: 58px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.15);
+  animation: dog-shadow 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes dog-travel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100vw - 180px)); }
+}
+
+@keyframes dog-bounce {
+  from { transform: scaleX(-1) translateY(0) rotate(1deg); }
+  to { transform: scaleX(-1) translateY(-4px) rotate(-1deg); }
+}
+
+@keyframes dog-shadow {
+  from { transform: scaleX(1); opacity: 0.15; }
+  to { transform: scaleX(0.75); opacity: 0.1; }
+}
+
+@keyframes dog-leg-run {
+  from { transform: rotate(20deg); }
+  to { transform: rotate(-20deg); }
+}
+
+@keyframes dog-tail-wag {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(18deg); }
+}
+
+@keyframes dog-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dog-runner,
+  .dog,
+  .dog-tail,
+  .dog-leg,
+  .dog-shadow,
+  .dog-eye {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+  }
+}
