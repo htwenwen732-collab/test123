@@ -20,3 +20,185 @@ html {
 
 .accordion-content.open { grid-template-rows: 1fr; }
 .accordion-inner { overflow: hidden; }
+
+/* 首頁會動的小貓 */
+.cat-runner {
+  position: fixed;
+  left: -90px;
+  bottom: 28px;
+  z-index: 40;
+  width: 78px;
+  height: 68px;
+  pointer-events: none;
+  animation: cat-travel 14s linear infinite;
+  filter: drop-shadow(0 5px 4px rgba(15, 23, 42, 0.12));
+}
+
+.cat {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: 64px;
+  height: 50px;
+  animation: cat-bounce 0.45s ease-in-out infinite alternate;
+}
+
+.cat-body {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  width: 42px;
+  height: 28px;
+  border: 2px solid #334155;
+  border-radius: 55% 45% 48% 52%;
+  background: #f59e0b;
+}
+
+.cat-head {
+  position: absolute;
+  left: 1px;
+  top: 5px;
+  width: 31px;
+  height: 29px;
+  border: 2px solid #334155;
+  border-radius: 50% 50% 45% 45%;
+  background: #fbbf24;
+  z-index: 2;
+}
+
+.cat-ear {
+  position: absolute;
+  top: -8px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #334155;
+  background: #fbbf24;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+.cat-ear-left { left: 1px; }
+.cat-ear-right { right: 1px; }
+
+.cat-eye {
+  position: absolute;
+  top: 10px;
+  width: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: #334155;
+  animation: cat-blink 4s ease-in-out infinite;
+}
+
+.cat-eye-left { left: 7px; }
+.cat-eye-right { right: 7px; }
+
+.cat-nose {
+  position: absolute;
+  left: 12px;
+  top: 17px;
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e11d48;
+}
+
+.cat-whiskers,
+.cat-whiskers::before,
+.cat-whiskers::after {
+  position: absolute;
+  width: 11px;
+  height: 1px;
+  background: #475569;
+  content: "";
+}
+
+.cat-whiskers {
+  left: -4px;
+  top: 20px;
+  box-shadow: 30px 0 #475569;
+  transform: rotate(4deg);
+}
+
+.cat-tail {
+  position: absolute;
+  right: 1px;
+  bottom: 27px;
+  width: 26px;
+  height: 12px;
+  border: 5px solid #f59e0b;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 100% 0 0;
+  transform-origin: 100% 100%;
+  animation: cat-tail-wag 0.7s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.cat-leg {
+  position: absolute;
+  bottom: -7px;
+  width: 7px;
+  height: 11px;
+  border: 2px solid #334155;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: #fbbf24;
+  transform-origin: top center;
+}
+
+.cat-leg-left { left: 9px; animation: cat-leg-run 0.45s ease-in-out infinite alternate; }
+.cat-leg-right { right: 7px; animation: cat-leg-run 0.45s ease-in-out infinite alternate-reverse; }
+
+.cat-shadow {
+  position: absolute;
+  left: 15px;
+  bottom: 2px;
+  width: 52px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.15);
+  animation: cat-shadow 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes cat-travel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 180px)); }
+}
+
+@keyframes cat-bounce {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes cat-shadow {
+  from { transform: scaleX(1); opacity: 0.15; }
+  to { transform: scaleX(0.75); opacity: 0.1; }
+}
+
+@keyframes cat-leg-run {
+  from { transform: rotate(18deg); }
+  to { transform: rotate(-18deg); }
+}
+
+@keyframes cat-tail-wag {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(18deg); }
+}
+
+@keyframes cat-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-runner,
+  .cat,
+  .cat-tail,
+  .cat-leg,
+  .cat-shadow,
+  .cat-eye {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+  }
+}
